@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+    <title>Prosa — chat em tempo real</title>
+    <meta name="description" content="Chat em tempo real com salas, presença e indicador de digitação, sobre WebSocket." />
+    <meta name="theme-color" content="#f6f4ef" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <section class="gate" id="gate">
+      <form class="gate__card" id="join-form" novalidate>
+        <div class="logo" aria-hidden="true"><span></span><span></span></div>
+        <h1>Prosa</h1>
+        <p class="gate__lead">Chat em tempo real. Escolha um apelido e uma sala.</p>
+        <label for="name">Apelido</label>
+        <input id="name" name="name" type="text" maxlength="24" autocomplete="nickname" required aria-describedby="name-error" />
+        <p class="error" id="name-error" role="alert"></p>
+        <fieldset class="room-pick">
+          <legend>Sala</legend>
+          <div id="room-options"></div>
+        </fieldset>
+        <button type="submit" class="btn btn--primary" id="join-btn">Entrar</button>
+        <p class="gate__note" id="gate-status">Conectando ao servidor…</p>
+      </form>
+    </section>
+
+    <div class="app" id="app" hidden>
+      <aside class="side" id="side" aria-label="Salas e pessoas">
+        <div class="side__brand"><span class="logo logo--small" aria-hidden="true"><span></span><span></span></span>Prosa</div>
+        <h2 class="side__title">Salas</h2>
+        <ul class="rooms" id="rooms"></ul>
+        <h2 class="side__title">Na sala <span id="user-count" class="count"></span></h2>
+        <ul class="people" id="people"></ul>
+        <button type="button" class="me" id="me" aria-label="Trocar apelido"></button>
+      </aside>
+
+      <main class="chat" aria-labelledby="room-title">
+        <header class="chat__head">
+          <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-controls="side" aria-expanded="false" aria-label="Salas e pessoas">☰</button>
+          <div>
+            <h1 id="room-title"></h1>
+            <p id="room-topic" class="muted"></p>
+          </div>
+          <span class="conn" id="conn" role="status"></span>
+        </header>
+
+        <div class="banner" id="banner" hidden role="alert"></div>
+
+        <ol class="messages" id="messages" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Mensagens"></ol>
+        <button type="button" class="new-below" id="new-below" hidden>Novas mensagens ↓</button>
+
+        <form class="composer" id="composer" novalidate>
+          <p class="typing" id="typing" aria-live="polite"></p>
+          <div class="composer__row">
+            <label class="sr-only" for="text">Mensagem</label>
+            <textarea id="text" rows="1" maxlength="1000" placeholder="Escreva uma mensagem" aria-describedby="composer-hint"></textarea>
+            <button type="submit" class="btn btn--primary send" aria-label="Enviar">Enviar</button>
+          </div>
+          <p class="composer__hint" id="composer-hint"><span><kbd>Enter</kbd> envia · <kbd>Shift</kbd>+<kbd>Enter</kbd> quebra linha · <code>`código`</code> · @menção</span><span id="counter"></span></p>
+        </form>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
