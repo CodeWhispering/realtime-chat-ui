@@ -2,7 +2,7 @@
 
 # Prosa — chat em tempo real
 
-[![Testes](https://github.com/NullVulp/realtime-chat-ui/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/realtime-chat-ui/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/realtime-chat-ui/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/realtime-chat-ui/actions/workflows/testes.yml)
 
 Chat em tempo real sobre **WebSocket** com salas, lista de quem está online, "digitando…", histórico recente, menções e links, e uma conexão que **se recupera sozinha**: se a rede cair, o que você escrever fica numa fila e é enviado quando voltar, sem duplicar. Servidor em Node.js com uma única dependência (`ws`) e interface em JavaScript puro.
 
@@ -69,7 +69,7 @@ realtime-chat-ui/
 Requisitos: **Node.js 20+** e npm.
 
 ```bash
-git clone https://github.com/NullVulp/realtime-chat-ui.git
+git clone https://github.com/CodeWhispering/realtime-chat-ui.git
 cd realtime-chat-ui
 npm install
 npm run dev     # servidor (3003) + interface em http://localhost:5173
@@ -126,7 +126,7 @@ O teste de interface no Chrome abre **duas pessoas em navegadores separados**, c
 Dois chats, com focos diferentes:
 
 - **#19 Interface de chat em tempo real (este):** a experiência do usuário: salas, presença, reconexão e fila offline sem duplicar.
-- [#71 Chat com WebSocket](https://github.com/NullVulp/websocket-chat): o protocolo: WebSocket escrito do zero sobre `node:http`, conversas diretas, menções e recuperação do que chegou enquanto estava fora.
+- [#71 Chat com WebSocket](https://github.com/CodeWhispering/websocket-chat): o protocolo: WebSocket escrito do zero sobre `node:http`, conversas diretas, menções e recuperação do que chegou enquanto estava fora.
 
 ## Licença
 

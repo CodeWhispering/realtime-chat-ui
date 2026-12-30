@@ -4,7 +4,7 @@
   "description": "Chat em tempo real com WebSocket: salas, presença, \"digitando…\", histórico, reconexão automática com fila de envio, limite de mensagens e validação no servidor.",
   "type": "module",
   "private": true,
-  "author": "NullVulp",
+  "author": "CodeWhispering",
   "license": "MIT",
   "scripts": {
     "dev": "node scripts/dev.js",
